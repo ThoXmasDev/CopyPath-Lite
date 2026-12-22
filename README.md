@@ -2,6 +2,8 @@
 
 [简体中文](#简体中文) · [English](#english) · [20 种语言 / Languages](#languages)
 
+[**下载 Windows 安装包 · Download for Windows**](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.exe)
+
 ## 简体中文
 
 在 Windows 资源管理器里右键复制路径或名称。无需按 Shift，复制结果保留 Windows 反斜杠，不加引号。
@@ -14,13 +16,12 @@
 
 ### 安装
 
-1. [下载源码 ZIP](https://github.com/ThoXmasDev/CopyPath-Lite/archive/refs/heads/main.zip) 并解压。
-2. 在包含 CopyPath.cs 的目录打开 PowerShell，运行 `./install.ps1`。
-3. 在资源管理器里重新打开右键菜单。更新时重新运行脚本即可。
+1. [下载 CopyPath-Lite-Setup.exe](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.exe)，双击安装。无需解压、管理员权限或 PowerShell。
+2. 看到安装完成提示后，右键单击文件、文件夹或文件夹空白处即可使用。
 
-安装时自动匹配当前用户的 Windows 显示语言，未支持的语言使用英语。切换显示语言后，重新运行安装脚本即可更新菜单文字。图标来自 Windows，翻译只保存在安装脚本和菜单注册表项中。
+安装包未签名，Windows 可能显示“未知发布者”。可在[发布页](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest)核对 SHA-256。更新或切换 Windows 显示语言后，重新运行安装包即可。菜单支持 20 种语言，其他语言默认使用英语。图标来自 Windows。
 
-已在 Windows 10 上测试。脚本使用系统 .NET Framework 4.x 编译器，将程序和源码放入 %LOCALAPPDATA%/Programs/ThoXmas.CopyPath，只写入当前用户的右键菜单。程序复制后退出。
+已在 Windows 10 上测试。程序使用 .NET Framework 4.x，安装到当前用户的 `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath`，复制后退出。要从源码构建安装包，在项目目录运行 `./build.ps1`，输出位于 `dist/`。运行 `./install.ps1` 可构建并安装。
 
 ### 多选
 
@@ -44,13 +45,12 @@ Right-click in Windows File Explorer to copy paths or names without holding Shif
 
 ### Install
 
-1. [Download the source ZIP](https://github.com/ThoXmasDev/CopyPath-Lite/archive/refs/heads/main.zip) and extract it.
-2. Open PowerShell in the folder containing `CopyPath.cs` and run `./install.ps1`.
-3. Reopen the context menu in File Explorer. Run the installer again to update.
+1. [Download CopyPath-Lite-Setup.exe](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.exe) and double-click it. No extraction, administrator access or PowerShell required.
+2. After confirmation, right-click a file, a folder or empty space in a folder.
 
-The installer uses your Windows display language and falls back to English. Run it again after changing your display language. Windows supplies the icons. Translations live in the installer and the menu registry entries.
+The installer is unsigned. Windows may show “Unknown publisher”. Check the SHA-256 hash on the [release page](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest). Run the installer again to update or apply a new Windows display language. Menus support 20 languages and default to English. Windows supplies the icons.
 
-Tested on Windows 10. The installer uses the built-in .NET Framework 4.x compiler, stores the program and source in `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath`, and registers menus for the current user only. The program exits after copying.
+Tested on Windows 10. The app uses .NET Framework 4.x, installs to `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath` for the current user and exits after copying. To build from source, run `./build.ps1` in the project directory. The installer appears in `dist/`. Run `./install.ps1` to build and install.
 
 ### Multiple selections
 
