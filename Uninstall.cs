@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
@@ -7,11 +8,57 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("CopyPath Lite Uninstall")]
-[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
 
 static class Uninstall {
     [DllImport("shell32.dll")]
     static extern void SHChangeNotify(int change, uint flags, IntPtr item1, IntPtr item2);
+
+    static void RemoveUninstaller(string target) {
+        string exe = Path.Combine(target, "Uninstall.exe");
+        if (!File.Exists(exe)) return;
+        if (!String.Equals(exe, Application.ExecutablePath, StringComparison.OrdinalIgnoreCase)) {
+            File.Delete(exe);
+            return;
+        }
+
+        // The running executable stays locked until the confirmation window closes.
+        // A separate process waits for that exit and removes only this unique file.
+        string temp = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Temp");
+        Directory.CreateDirectory(temp);
+        string pending = Path.Combine(temp, "CopyPath-" + Guid.NewGuid().ToString("N") + ".tmp");
+        const string cleanup = @"
+            $parent = Get-Process -Id $env:CopyPathParent -ErrorAction Stop
+            [Console]::WriteLine('ready')
+            $parent.WaitForExit()
+            for ($i = 0; $i -lt 30; $i++) {
+                try {
+                    Remove-Item -LiteralPath $env:CopyPathPending -ErrorAction Stop
+                    exit 0
+                } catch { Start-Sleep -Milliseconds 200 }
+            }
+            exit 1";
+        var start = new ProcessStartInfo {
+            FileName = Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
+            Arguments = "-NoProfile -NonInteractive -Command \"" + cleanup + "\"",
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            CreateNoWindow = true
+        };
+        start.EnvironmentVariables["CopyPathParent"] = Process.GetCurrentProcess().Id.ToString();
+        start.EnvironmentVariables["CopyPathPending"] = pending;
+        File.Move(exe, pending);
+        try {
+            using (Process worker = Process.Start(start)) {
+                var ready = worker.StandardOutput.ReadLineAsync();
+                if (!ready.Wait(10000) || ready.Result != "ready")
+                    throw new IOException("Unable to start CopyPath Lite cleanup.");
+            }
+        } catch {
+            File.Move(pending, exe);
+            throw;
+        }
+    }
 
     [STAThread]
     static int Main() {
@@ -38,14 +85,7 @@ static class Uninstall {
             foreach (string name in new[] { "CopyPath.exe", "CopyPath.cs", "LICENSE" })
                 File.Delete(Path.Combine(target, name));
 
-            // Windows locks the running image. Move only this executable to the
-            // user's local temporary folder, on the same volume as the install.
-            string exe = Path.Combine(target, "Uninstall.exe");
-            if (File.Exists(exe)) {
-                string temp = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Temp");
-                Directory.CreateDirectory(temp);
-                File.Move(exe, Path.Combine(temp, "CopyPath-" + Guid.NewGuid().ToString("N") + ".tmp"));
-            }
+            RemoveUninstaller(target);
             if (Directory.Exists(target) && Directory.GetFileSystemEntries(target).Length == 0)
                 Directory.Delete(target);
             Registry.CurrentUser.DeleteSubKeyTree(

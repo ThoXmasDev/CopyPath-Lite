@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("CopyPath Lite Setup")]
-[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
 
 static class Setup {
     [DllImport("kernel32.dll")]
@@ -74,7 +74,7 @@ static class Setup {
             using (var key = Registry.CurrentUser.CreateSubKey(
                     @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ThoXmas.CopyPath")) {
                 key.SetValue("DisplayName", "CopyPath Lite");
-                key.SetValue("DisplayVersion", "1.0.1");
+                key.SetValue("DisplayVersion", "1.0.2");
                 key.SetValue("Publisher", "ThoXmasDev");
                 key.SetValue("InstallLocation", target);
                 key.SetValue("UninstallString", "\"" + Path.Combine(target, "Uninstall.exe") + "\"");

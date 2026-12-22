@@ -25,7 +25,7 @@
 
 ### 卸载
 
-在 Windows 设置的「应用和功能」或「安装的应用」中找到 **CopyPath Lite**，选择卸载。也可以双击 `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath/Uninstall.exe`。确认后会移除当前用户的菜单和程序文件。运行中的卸载程序会移到 `%LOCALAPPDATA%/Temp`，留下一个可清理的 `CopyPath-*.tmp` 文件。
+在 Windows 设置的「应用和功能」或「安装的应用」中找到 **CopyPath Lite**，选择卸载。也可以双击 `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath/Uninstall.exe`。确认后会移除当前用户的菜单和程序文件。关闭卸载完成窗口后，Windows PowerShell 会自动删除本次卸载产生的临时文件并退出。不会清理其他临时文件。若系统策略阻止 PowerShell 启动，卸载会报错并保留卸载入口。
 
 ### 多选
 
