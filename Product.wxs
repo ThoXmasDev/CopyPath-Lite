@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="$(var.ProductCode)" Name="CopyPath Lite" Manufacturer="ThoXmasDev"
+           Language="1033" Version="$(var.Version)" UpgradeCode="{F1E3FD67-1FF2-4DD6-BA1F-53EA5BC72F4A}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" />
+    <MediaTemplate EmbedCab="yes" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of CopyPath Lite is already installed." />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="LocalPrograms" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="ThoXmas.CopyPath">
+            <Component Id="CopyPathLite" Guid="{1C5032B9-FB05-4F8C-8C23-B80428505A9F}">
+              <File Id="App" Source="dist/CopyPath.exe" />
+              <File Id="Uninstall" Source="dist/Uninstall.exe" />
+              <File Id="Source" Source="CopyPath.cs" />
+              <File Id="License" Source="LICENSE" />
+              <RemoveFolder Id="AppFolder" On="uninstall" />
+              <RemoveFolder Id="EmptyPrograms" Directory="LocalPrograms" On="uninstall" />
+
+              <!-- Replace the pre-MSI uninstall registration without launching its EXE. -->
+              <RemoveRegistryKey Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\ThoXmas.CopyPath"
+                                 Action="removeOnInstall" />
+
+              <!-- Explorer resolves native string IDs 1-6 in the user's UI language.
+                   The final | preserves a trailing backslash in a quoted drive path. -->
+              <RegistryKey Root="HKCU" Key="Software\Classes\*\shell\ThoXmas.CopyPath">
+                <RegistryValue Type="string" Value="@[#App],-1" KeyPath="yes" />
+                <RegistryValue Name="Icon" Type="string" Value="[WindowsFolder]System32\shell32.dll,54" />
+                <RegistryValue Name="MultiSelectModel" Type="string" Value="Player" />
+                <RegistryValue Key="command" Type="string" Value="&quot;[#App]&quot; path &quot;%1|&quot;" />
+              </RegistryKey>
+              <RegistryKey Root="HKCU" Key="Software\Classes\*\shell\ThoXmas.CopyName">
+                <RegistryValue Type="string" Value="@[#App],-2" />
+                <RegistryValue Name="Icon" Type="string" Value="[WindowsFolder]System32\shell32.dll,70" />
+                <RegistryValue Name="MultiSelectModel" Type="string" Value="Player" />
+                <RegistryValue Key="command" Type="string" Value="&quot;[#App]&quot; name &quot;%1|&quot;" />
+              </RegistryKey>
+              <RegistryKey Root="HKCU" Key="Software\Classes\*\shell\ThoXmas.CopyParent">
+                <RegistryValue Type="string" Value="@[#App],-5" />
+                <RegistryValue Name="Icon" Type="string" Value="[WindowsFolder]System32\shell32.dll,45" />
+                <RegistryValue Name="MultiSelectModel" Type="string" Value="Player" />
+                <RegistryValue Key="command" Type="string" Value="&quot;[#App]&quot; parent &quot;%1|&quot;" />
+              </RegistryKey>
+              <RegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\ThoXmas.CopyPath">
+                <RegistryValue Type="string" Value="@[#App],-3" />
+                <RegistryValue Name="Icon" Type="string" Value="[WindowsFolder]System32\shell32.dll,3" />
+                <RegistryValue Name="MultiSelectModel" Type="string" Value="Player" />
+                <RegistryValue Key="command" Type="string" Value="&quot;[#App]&quot; path &quot;%1|&quot;" />
+              </RegistryKey>
+              <RegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\ThoXmas.CopyName">
+                <RegistryValue Type="string" Value="@[#App],-4" />
+                <RegistryValue Name="Icon" Type="string" Value="[WindowsFolder]System32\shell32.dll,38" />
+                <RegistryValue Name="MultiSelectModel" Type="string" Value="Player" />
+                <RegistryValue Key="command" Type="string" Value="&quot;[#App]&quot; name &quot;%1|&quot;" />
+              </RegistryKey>
+              <RegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\ThoXmas.CopyParent">
+                <RegistryValue Type="string" Value="@[#App],-5" />
+                <RegistryValue Name="Icon" Type="string" Value="[WindowsFolder]System32\shell32.dll,45" />
+                <RegistryValue Name="MultiSelectModel" Type="string" Value="Player" />
+                <RegistryValue Key="command" Type="string" Value="&quot;[#App]&quot; parent &quot;%1|&quot;" />
+              </RegistryKey>
+              <RegistryKey Root="HKCU" Key="Software\Classes\Directory\Background\shell\ThoXmas.CopyPath">
+                <RegistryValue Type="string" Value="@[#App],-6" />
+                <RegistryValue Name="Icon" Type="string" Value="[WindowsFolder]System32\shell32.dll,260" />
+                <RegistryValue Name="MultiSelectModel" Type="string" Value="Player" />
+                <RegistryValue Key="command" Type="string" Value="&quot;[#App]&quot; here &quot;%V|&quot;" />
+              </RegistryKey>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="CopyPath Lite" Level="1">
+      <ComponentRef Id="CopyPathLite" />
+    </Feature>
+  </Product>
+</Wix>

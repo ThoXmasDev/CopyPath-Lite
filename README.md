@@ -2,7 +2,7 @@
 
 [简体中文](#简体中文) · [English](#english) · [20 种语言 / Languages](#languages)
 
-[**下载 Windows 安装包 · Download for Windows**](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.exe)
+[**下载 Windows 安装包 · Download for Windows**](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.msi)
 
 ## 简体中文
 
@@ -16,16 +16,20 @@
 
 ### 安装
 
-1. [下载 CopyPath-Lite-Setup.exe](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.exe)，双击安装。无需解压、管理员权限或 PowerShell。
-2. 看到安装完成提示后，右键单击文件、文件夹或文件夹空白处即可使用。
+1. [下载 CopyPath-Lite-Setup.msi](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.msi)，双击安装。已有 v1.0.x 可直接升级，无需先卸载。
+2. 安装完成后，右键单击文件、文件夹或文件夹空白处即可使用。Windows 11 上如未看到菜单，可选「显示更多选项」。
 
-安装包未签名，Windows 可能显示“未知发布者”。可在[发布页](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest)核对 SHA-256。更新或切换 Windows 显示语言后，重新运行安装包即可。菜单支持 20 种语言，其他语言默认使用英语。图标来自 Windows。
+Windows Installer 只为当前用户安装。安装、复制和卸载均无需 PowerShell 或管理员权限。安装包未签名，Windows 可能显示“未知发布者”。可在[发布页](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest)核对 SHA-256。
 
-已在 Windows 10 上测试。程序使用 .NET Framework 4.x，安装到当前用户的 `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath`，复制后退出。要从源码构建安装包，在项目目录运行 `./build.ps1`，输出位于 `dist/`。运行 `./install.ps1` 可构建并安装。
+已在 Windows 10 上测试。程序使用 .NET Framework 4.x，位于 `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath`，复制后退出。菜单使用 Windows 自带的图标，资源管理器按显示语言加载 20 种翻译之一，未支持的语言默认使用英语。
 
 ### 卸载
 
-在 Windows 设置的「应用和功能」或「安装的应用」中找到 **CopyPath Lite**，选择卸载。也可以双击 `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath/Uninstall.exe`。确认后会移除当前用户的菜单和程序文件。关闭卸载完成窗口后，Windows PowerShell 会自动删除本次卸载产生的临时文件并退出。不会清理其他临时文件。若系统策略阻止 PowerShell 启动，卸载会报错并保留卸载入口。
+在 Windows 设置的「应用和功能」或「安装的应用」中找到 **CopyPath Lite** 并选择卸载，也可以双击安装目录中的 `Uninstall.exe`。确认后由 Windows Installer 移除右键菜单和程序文件，保留目录中的其他文件。
+
+### 从源码构建
+
+在 Windows 上用 PowerShell 运行 `./build.ps1`，输出为 `dist/CopyPath-Lite-Setup.msi`。脚本使用 .NET Framework 4.x 编译器，首次构建会下载并校验 [WiX 3.14.1](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm)，仅存放在 `dist/`。运行 `./install.ps1` 可构建并安装。
 
 ### 多选
 
@@ -49,16 +53,20 @@ Right-click in Windows File Explorer to copy paths or names without holding Shif
 
 ### Install
 
-1. [Download CopyPath-Lite-Setup.exe](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.exe) and double-click it. No extraction, administrator access or PowerShell required.
-2. After confirmation, right-click a file, a folder or empty space in a folder.
+1. [Download CopyPath-Lite-Setup.msi](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest/download/CopyPath-Lite-Setup.msi) and double-click it. You can upgrade directly from v1.0.x without uninstalling it first.
+2. Right-click a file, a folder or empty space in a folder. On Windows 11, try **Show more options** if the commands are missing.
 
-The installer is unsigned. Windows may show “Unknown publisher”. Check the SHA-256 hash on the [release page](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest). Run the installer again to update or apply a new Windows display language. Menus support 20 languages and default to English. Windows supplies the icons.
+Windows Installer installs for the current user. Installation, copying and removal require neither PowerShell nor administrator privileges. The MSI is unsigned, so Windows may show “Unknown publisher”. Check the SHA-256 hash on the [release page](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest).
 
-Tested on Windows 10. The app uses .NET Framework 4.x, installs to `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath` for the current user and exits after copying. To build from source, run `./build.ps1` in the project directory. The installer appears in `dist/`. Run `./install.ps1` to build and install.
+Tested on Windows 10. CopyPath Lite uses .NET Framework 4.x, runs from `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath` and exits after copying. Explorer uses Windows icons and loads the menu labels in one of 20 languages based on the display language, with English as the fallback.
 
 ### Uninstall
 
-Find **CopyPath Lite** in Windows Settings under **Apps & features** or **Installed apps** and select **Uninstall**. You can also double-click `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath/Uninstall.exe`. Confirm to remove the current user's menus and program files. The running uninstaller moves to `%LOCALAPPDATA%/Temp` as a disposable `CopyPath-*.tmp` file.
+Find **CopyPath Lite** in Windows Settings under **Apps & features** or **Installed apps** and select **Uninstall**. You can also double-click `Uninstall.exe` in the installation folder. After confirmation, Windows Installer removes the menus and program files, leaving unrelated files in place.
+
+### Build from source
+
+Run `./build.ps1` in PowerShell on Windows to produce `dist/CopyPath-Lite-Setup.msi`. The script uses the .NET Framework 4.x compiler. The first build downloads and verifies [WiX 3.14.1](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm) in `dist/`. Run `./install.ps1` to build and install.
 
 ### Multiple selections
 
