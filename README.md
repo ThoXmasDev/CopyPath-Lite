@@ -23,6 +23,10 @@
 
 已在 Windows 10 上测试。程序使用 .NET Framework 4.x，安装到当前用户的 `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath`，复制后退出。要从源码构建安装包，在项目目录运行 `./build.ps1`，输出位于 `dist/`。运行 `./install.ps1` 可构建并安装。
 
+### 卸载
+
+在 Windows 设置的「应用和功能」或「安装的应用」中找到 **CopyPath Lite**，选择卸载。也可以双击 `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath/Uninstall.exe`。确认后会移除当前用户的菜单和程序文件。运行中的卸载程序会移到 `%LOCALAPPDATA%/Temp`，留下一个可清理的 `CopyPath-*.tmp` 文件。
+
 ### 多选
 
 选中多个文件后点「复制文件名」，粘贴时每个名称占一行。同一父目录也会按所选项重复输出。
@@ -51,6 +55,10 @@ Right-click in Windows File Explorer to copy paths or names without holding Shif
 The installer is unsigned. Windows may show “Unknown publisher”. Check the SHA-256 hash on the [release page](https://github.com/ThoXmasDev/CopyPath-Lite/releases/latest). Run the installer again to update or apply a new Windows display language. Menus support 20 languages and default to English. Windows supplies the icons.
 
 Tested on Windows 10. The app uses .NET Framework 4.x, installs to `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath` for the current user and exits after copying. To build from source, run `./build.ps1` in the project directory. The installer appears in `dist/`. Run `./install.ps1` to build and install.
+
+### Uninstall
+
+Find **CopyPath Lite** in Windows Settings under **Apps & features** or **Installed apps** and select **Uninstall**. You can also double-click `%LOCALAPPDATA%/Programs/ThoXmas.CopyPath/Uninstall.exe`. Confirm to remove the current user's menus and program files. The running uninstaller moves to `%LOCALAPPDATA%/Temp` as a disposable `CopyPath-*.tmp` file.
 
 ### Multiple selections
 

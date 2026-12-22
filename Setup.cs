@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("CopyPath Lite Setup")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
 
 static class Setup {
     [DllImport("kernel32.dll")]
@@ -59,7 +59,7 @@ static class Setup {
         try {
             string[] text = Labels();
             Directory.CreateDirectory(target);
-            foreach (string name in new[] { "CopyPath.exe", "CopyPath.cs", "LICENSE" }) {
+            foreach (string name in new[] { "CopyPath.exe", "Uninstall.exe", "CopyPath.cs", "LICENSE" }) {
                 using (var input = Resource(name))
                 using (var output = File.Create(Path.Combine(target, name)))
                     input.CopyTo(output);
@@ -71,6 +71,16 @@ static class Setup {
             foreach (string type in new[] { "*", "Directory" })
                 Register(type, "CopyParent", text[5], "parent", 45);
             Register(@"Directory\Background", "CopyPath", text[6], "here", 260);
+            using (var key = Registry.CurrentUser.CreateSubKey(
+                    @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ThoXmas.CopyPath")) {
+                key.SetValue("DisplayName", "CopyPath Lite");
+                key.SetValue("DisplayVersion", "1.0.1");
+                key.SetValue("Publisher", "ThoXmasDev");
+                key.SetValue("InstallLocation", target);
+                key.SetValue("UninstallString", "\"" + Path.Combine(target, "Uninstall.exe") + "\"");
+                key.SetValue("NoModify", 1);
+                key.SetValue("NoRepair", 1);
+            }
             SHChangeNotify(0x08000000, 0, IntPtr.Zero, IntPtr.Zero);
             string message = text[0] == "zh-Hans" ? "安装完成。右键单击文件或文件夹即可使用。"
                 : text[0] == "zh-Hant" ? "安裝完成。以滑鼠右鍵按一下檔案或資料夾即可使用。"
