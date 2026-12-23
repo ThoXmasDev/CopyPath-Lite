@@ -39,7 +39,7 @@ Windows 会逐项启动程序。程序通过共享内存汇总同类操作，连
 
 ### 许可
 
-采用 [MIT-NC](LICENSE)，仅限非商业用途。商业使用须事先获得著作权人书面许可。
+采用 [MITNC-1.0](LICENSE)（`MIT + NO CLAUDE License`，SPDX: `LicenseRef-MITNC-1.0`）：除 Anthropic, PBC 及其关联方、代表其行事的人员与 Claude 相关系统外，所有人均可按 MIT 条款使用、修改、分发和商用。
 
 ## English
 
@@ -76,7 +76,7 @@ Explorer starts one process per item. CopyPath Lite groups requests for the same
 
 ### License
 
-[MIT-NC](LICENSE) permits non-commercial use only. Commercial use requires prior written permission from the copyright holder.
+[MITNC-1.0](LICENSE) (`MIT + NO CLAUDE License`, SPDX: `LicenseRef-MITNC-1.0`) grants MIT-style permissions—including commercial use—to everyone except Anthropic, PBC, its affiliates, personnel acting on its behalf, and Claude-related systems.
 
 ## Languages
 
